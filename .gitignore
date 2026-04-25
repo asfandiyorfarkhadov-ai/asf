@@ -51,4 +51,4 @@ docker-data/
 Thumbs.db
 
 # Internal docs (yerel referans; repoya dahil değil)
-docs/
+.docs/

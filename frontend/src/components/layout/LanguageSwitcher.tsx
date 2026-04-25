@@ -8,22 +8,29 @@ const LANGS = [
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
   return (
-    <div className="flex items-center gap-1 rounded-md bg-surface-muted p-1">
-      {LANGS.map(({ code, label }) => (
-        <button
-          key={code}
-          type="button"
-          onClick={() => i18n.changeLanguage(code)}
-          className={
-            'rounded px-2 py-0.5 text-xs font-semibold transition-colors ' +
-            (i18n.resolvedLanguage === code
-              ? 'bg-brand-500 text-white'
-              : 'text-slate-400 hover:text-white')
-          }
-        >
-          {label}
-        </button>
-      ))}
+    <div
+      role="radiogroup"
+      aria-label="Language"
+      className="hidden items-center gap-0.5 rounded-full bg-surface-raised p-0.5 ring-1 ring-white/5 sm:flex"
+    >
+      {LANGS.map(({ code, label }) => {
+        const active = i18n.resolvedLanguage === code;
+        return (
+          <button
+            key={code}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => void i18n.changeLanguage(code)}
+            className={
+              'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ' +
+              (active ? 'bg-accent text-surface' : 'text-ink-muted hover:text-ink')
+            }
+          >
+            {label}
+          </button>
+        );
+      })}
     </div>
   );
 }

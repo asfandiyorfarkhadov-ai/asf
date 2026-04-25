@@ -1,11 +1,76 @@
 {
   "nav": {
-    "home": "Home"
+    "home": "Home",
+    "discover": "Discover",
+    "feed": "Feed",
+    "searchPlaceholder": "Search films, series, people…",
+    "profileMenu": "Profile menu",
+    "viewProfile": "My profile",
+    "settings": "Settings"
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "register": "Sign up",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Continue your cinema journal.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Track films, build lists, share with friends.",
+    "identifier": "Email or username",
+    "email": "Email",
+    "username": "Username",
+    "displayName": "Display name",
+    "password": "Password",
+    "optional": "optional",
+    "createAccount": "Create account",
+    "loggingIn": "Signing in…",
+    "registering": "Creating account…",
+    "noAccount": "No account?",
+    "hasAccount": "Already have an account?",
+    "errors": {
+      "identifierRequired": "Email or username required",
+      "passwordRequired": "Password required",
+      "passwordShort": "Password must be at least 8 characters",
+      "passwordLong": "Password is too long",
+      "emailInvalid": "Enter a valid email",
+      "usernameShort": "Username must be at least 3 characters",
+      "usernameLong": "Username can be at most 24 characters",
+      "usernamePattern": "Only lowercase, digits and _",
+      "unexpected": "Something went wrong"
+    }
   },
   "home": {
-    "title": "Your cinema journey starts here",
-    "subtitle": "Track what you watch, build lists, share with friends.",
-    "placeholder": "Placeholder card #{{i}}"
+    "hero": {
+      "eyebrow": "Spotlight this week",
+      "tagline": "A desert epic reborn — sound and image redefined.",
+      "review": "Review",
+      "watchlist": "Watchlist",
+      "reviews": "reviews"
+    },
+    "sections": {
+      "popular": "Popular This Week",
+      "recentReviews": "Recent Reviews from Friends",
+      "yourWatchlist": "Your Watchlist",
+      "popularWatchlist": "Most-Added to Watchlists",
+      "seeAll": "See all",
+      "manage": "Manage list",
+      "signInPrompt": "Sign in"
+    }
+  },
+  "profile": {
+    "follow": "Follow",
+    "reviews": "Reviews",
+    "followers": "Followers",
+    "following": "Following",
+    "empty": "No reviews yet from this user.",
+    "notFound": "User not found."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your account and app preferences.",
+    "account": "Account",
+    "language": "Language",
+    "languageHelp": "Interface language updates instantly."
   },
   "footer": {
     "tagline": "The social diary of cinema"

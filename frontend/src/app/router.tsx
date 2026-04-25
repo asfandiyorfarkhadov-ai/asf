@@ -1,16 +1,36 @@
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { RootLayout } from '@/components/layout/RootLayout';
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 
 const HomePage = lazy(() => import('@/pages/Home/HomePage'));
+const LoginPage = lazy(() => import('@/pages/Auth/LoginPage'));
+const RegisterPage = lazy(() => import('@/pages/Auth/RegisterPage'));
+const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'));
+const SettingsPage = lazy(() => import('@/pages/Settings/SettingsPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFound/NotFoundPage'));
+
+function PageFallback() {
+  return <div className="p-8 text-ink-muted">Yükleniyor…</div>;
+}
 
 export function AppRouter() {
   return (
-    <Suspense fallback={<div className="p-8 text-slate-400">Yükleniyor…</div>}>
+    <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route element={<RootLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/u/:username" element={<ProfilePage />} />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <SettingsPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

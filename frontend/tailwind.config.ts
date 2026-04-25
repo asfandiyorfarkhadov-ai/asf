@@ -6,27 +6,62 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#fef2f5',
-          100: '#fde6ec',
-          200: '#fbccd9',
-          300: '#f7a3b8',
-          400: '#f06d8e',
-          500: '#e6406a',
-          600: '#d22156',
-          700: '#b01548',
-          800: '#931542',
-          900: '#7d163e',
-        },
+        // 60% — dominant background (deep navy/slate)
         surface: {
-          DEFAULT: '#0f1115',
-          raised: '#161922',
-          muted: '#1f2330',
+          DEFAULT: '#0F172A',
+          // 30% — secondary background (cards, navbar, review containers)
+          raised: '#1E293B',
+          muted: '#334155',
+          ring: '#475569',
+        },
+        // 10% — accent (CTAs, active states, key highlights)
+        accent: {
+          DEFAULT: '#10B981',
+          cyan: '#06B6D4',
+          600: '#059669',
+          700: '#047857',
+        },
+        // Text colors
+        ink: {
+          DEFAULT: '#F8FAFC',
+          muted: '#94A3B8',
+          dim: '#64748B',
+        },
+        // Color-coded rating
+        rating: {
+          low: '#F97316',
+          mid: '#EAB308',
+          high: '#10B981',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Bebas Neue"', 'Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+      },
+      boxShadow: {
+        glow: '0 10px 40px -10px rgba(16, 185, 129, 0.45)',
+        'glow-cyan': '0 10px 40px -10px rgba(6, 182, 212, 0.45)',
+        card: '0 12px 30px -12px rgba(0, 0, 0, 0.6)',
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+      transitionTimingFunction: {
+        spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease-out',
+        'lift-in': 'liftIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        liftIn: {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
     },
   },

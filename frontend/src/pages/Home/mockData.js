@@ -1,0 +1,125 @@
+// Phase 2'de TMDB ile değiştirilecek geçici prototip verisi.
+// Posterler için tutarlı görünüm sağlayan tailwind gradient class'ları kullanıyoruz.
+export const popularThisWeek = [
+  {
+    id: '1',
+    title: 'Dune: Part Two',
+    year: 2024,
+    rating: 4.6,
+    posterGradient: 'bg-gradient-to-br from-amber-700 via-orange-900 to-stone-900',
+  },
+  {
+    id: '2',
+    title: 'Oppenheimer',
+    year: 2023,
+    rating: 4.4,
+    posterGradient: 'bg-gradient-to-br from-yellow-700 via-zinc-900 to-stone-950',
+  },
+  {
+    id: '3',
+    title: 'Poor Things',
+    year: 2023,
+    rating: 4.2,
+    posterGradient: 'bg-gradient-to-br from-fuchsia-700 via-purple-900 to-indigo-950',
+  },
+  {
+    id: '4',
+    title: 'The Zone of Interest',
+    year: 2023,
+    rating: 4.0,
+    posterGradient: 'bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-950',
+  },
+  {
+    id: '5',
+    title: 'Anatomy of a Fall',
+    year: 2023,
+    rating: 4.3,
+    posterGradient: 'bg-gradient-to-br from-rose-800 via-red-950 to-zinc-950',
+  },
+  {
+    id: '6',
+    title: 'Past Lives',
+    year: 2023,
+    rating: 4.5,
+    posterGradient: 'bg-gradient-to-br from-sky-700 via-blue-900 to-indigo-950',
+  },
+];
+export const watchlist = [
+  {
+    id: '7',
+    title: 'Civil War',
+    year: 2024,
+    posterGradient: 'bg-gradient-to-br from-red-800 via-rose-950 to-zinc-950',
+  },
+  {
+    id: '8',
+    title: 'Furiosa',
+    year: 2024,
+    posterGradient: 'bg-gradient-to-br from-orange-700 via-amber-900 to-stone-950',
+  },
+  {
+    id: '9',
+    title: 'Megalopolis',
+    year: 2024,
+    posterGradient: 'bg-gradient-to-br from-yellow-600 via-amber-800 to-zinc-950',
+  },
+  {
+    id: '10',
+    title: 'Nosferatu',
+    year: 2024,
+    posterGradient: 'bg-gradient-to-br from-slate-700 via-zinc-900 to-black',
+  },
+];
+export const recentReviews = [
+  {
+    id: 'r1',
+    user: {
+      username: 'mert',
+      displayName: 'Mert Yıldız',
+      avatarColor: 'bg-gradient-to-br from-fuchsia-500 to-purple-600',
+    },
+    movie: {
+      title: 'Dune: Part Two',
+      year: 2024,
+      posterGradient: 'bg-gradient-to-br from-amber-700 to-orange-900',
+    },
+    rating: 4.5,
+    body: 'Görsel olarak nefes kesici. Villeneuve, çölü bir karakter haline getiriyor; ses tasarımı sinemada deneyimlenmesi gereken cinsten.',
+    likes: 124,
+    createdAt: '2 saat önce',
+  },
+  {
+    id: 'r2',
+    user: {
+      username: 'leyla',
+      displayName: 'Leyla A.',
+      avatarColor: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+    },
+    movie: {
+      title: 'Past Lives',
+      year: 2023,
+      posterGradient: 'bg-gradient-to-br from-sky-700 to-indigo-950',
+    },
+    rating: 5,
+    body: 'Yıllarca aklımda kalacak tarzda bir film. Sessizliklerin bu kadar konuştuğu az film vardır; final sahnesi adeta bir zaman makinesi.',
+    likes: 89,
+    createdAt: '5 saat önce',
+  },
+  {
+    id: 'r3',
+    user: {
+      username: 'kerem',
+      displayName: 'Kerem D.',
+      avatarColor: 'bg-gradient-to-br from-orange-500 to-rose-600',
+    },
+    movie: {
+      title: 'Poor Things',
+      year: 2023,
+      posterGradient: 'bg-gradient-to-br from-fuchsia-700 to-indigo-950',
+    },
+    rating: 3,
+    body: 'Cesur, garip ve renkli. Lanthimos formülünden hoşlananlar için fazlasıyla tatmin edici, ama herkes için değil.',
+    likes: 42,
+    createdAt: 'Dün',
+  },
+];

@@ -1,11 +1,76 @@
 {
   "nav": {
-    "home": "Ana Sayfa"
+    "home": "Ana Sayfa",
+    "discover": "Keşfet",
+    "feed": "Akış",
+    "searchPlaceholder": "Film, dizi veya kullanıcı ara…",
+    "profileMenu": "Profil menüsü",
+    "viewProfile": "Profilim",
+    "settings": "Ayarlar"
+  },
+  "auth": {
+    "login": "Giriş Yap",
+    "logout": "Çıkış Yap",
+    "register": "Kayıt Ol",
+    "loginTitle": "Tekrar hoş geldin",
+    "loginSubtitle": "Sinema günlüğüne devam et.",
+    "registerTitle": "Hesap oluştur",
+    "registerSubtitle": "İzlediklerini kaydetmeye, listeler oluşturmaya başla.",
+    "identifier": "E-posta veya kullanıcı adı",
+    "email": "E-posta",
+    "username": "Kullanıcı adı",
+    "displayName": "Görünen ad",
+    "password": "Şifre",
+    "optional": "opsiyonel",
+    "createAccount": "Hesabımı oluştur",
+    "loggingIn": "Giriş yapılıyor…",
+    "registering": "Hesap oluşturuluyor…",
+    "noAccount": "Hesabın yok mu?",
+    "hasAccount": "Zaten hesabın var mı?",
+    "errors": {
+      "identifierRequired": "E-posta veya kullanıcı adı gerekli",
+      "passwordRequired": "Şifre gerekli",
+      "passwordShort": "Şifre en az 8 karakter olmalı",
+      "passwordLong": "Şifre çok uzun",
+      "emailInvalid": "Geçerli bir e-posta gir",
+      "usernameShort": "Kullanıcı adı en az 3 karakter",
+      "usernameLong": "Kullanıcı adı en fazla 24 karakter",
+      "usernamePattern": "Sadece küçük harf, rakam ve _ kullan",
+      "unexpected": "Beklenmeyen bir hata oluştu"
+    }
   },
   "home": {
-    "title": "Sinema yolculuğun burada başlıyor",
-    "subtitle": "İzlediklerini kaydet, listeler oluştur, arkadaşlarınla paylaş.",
-    "placeholder": "Yer tutucu kart #{{i}}"
+    "hero": {
+      "eyebrow": "Bu hafta öne çıkan",
+      "tagline": "Çölün hikayesi, ses ve görsellikle yepyeni boyutlara taşınıyor.",
+      "review": "İncele",
+      "watchlist": "Listeye Ekle",
+      "reviews": "inceleme"
+    },
+    "sections": {
+      "popular": "Bu Hafta Popüler",
+      "recentReviews": "Arkadaşlarından Son İncelemeler",
+      "yourWatchlist": "İzleme Listen",
+      "popularWatchlist": "Sıkça İzleme Listesine Eklenenler",
+      "seeAll": "Tümünü gör",
+      "manage": "Listeyi yönet",
+      "signInPrompt": "Giriş yap"
+    }
+  },
+  "profile": {
+    "follow": "Takip et",
+    "reviews": "İnceleme",
+    "followers": "Takipçi",
+    "following": "Takip",
+    "empty": "Bu kullanıcı henüz inceleme yazmamış.",
+    "notFound": "Kullanıcı bulunamadı."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "subtitle": "Hesap ve uygulama tercihlerini yönet.",
+    "account": "Hesap",
+    "language": "Dil",
+    "languageHelp": "Arayüz dili değişimi anında uygulanır."
   },
   "footer": {
     "tagline": "Sinemanın sosyal günlüğü"

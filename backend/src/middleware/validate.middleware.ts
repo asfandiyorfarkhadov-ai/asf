@@ -1,0 +1,17 @@
+import type { RequestHandler } from 'express';
+import type { ZodSchema } from 'zod';
+
+type Source = 'body' | 'query' | 'params';
+
+export const validate =
+  (schema: ZodSchema, source: Source = 'body'): RequestHandler =>
+  (req, _res, next) => {
+    const result = schema.safeParse(req[source]);
+    if (!result.success) {
+      next(result.error);
+      return;
+    }
+    // mutate parsed value back so handlers can rely on transformed/typed data
+    (req as unknown as Record<Source, unknown>)[source] = result.data;
+    next();
+  };
