@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "home": "Ana Sayfa"
+  },
+  "home": {
+    "title": "Sinema yolculuğun burada başlıyor",
+    "subtitle": "İzlediklerini kaydet, listeler oluştur, arkadaşlarınla paylaş.",
+    "placeholder": "Yer tutucu kart #{{i}}"
+  },
+  "footer": {
+    "tagline": "Sinemanın sosyal günlüğü"
+  },
+  "notFound": {
+    "message": "Aradığın sayfayı bulamadık.",
+    "backHome": "Ana sayfaya dön"
+  }
+}

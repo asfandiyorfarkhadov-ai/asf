@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "home": "Home"
+  },
+  "home": {
+    "title": "Your cinema journey starts here",
+    "subtitle": "Track what you watch, build lists, share with friends.",
+    "placeholder": "Placeholder card #{{i}}"
+  },
+  "footer": {
+    "tagline": "The social diary of cinema"
+  },
+  "notFound": {
+    "message": "We couldn't find the page you were looking for.",
+    "backHome": "Back to home"
+  }
+}
