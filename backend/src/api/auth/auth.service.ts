@@ -4,7 +4,7 @@ import { prisma } from '../../config/db.js';
 import { env } from '../../config/env.js';
 import { hashPassword, verifyPassword } from '../../utils/password.js';
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../../utils/jwt.js';
-import { ConflictError, NotFoundError, UnauthorizedError } from '../../utils/errors.js';
+import { ConflictError, UnauthorizedError } from '../../utils/errors.js';
 import type { LoginInput, RegisterInput } from './auth.validator.js';
 
 const REFRESH_TTL_MS = parseDurationMs(env.JWT_REFRESH_TTL);
@@ -167,10 +167,4 @@ export async function logout(token: string): Promise<void> {
   } catch {
     // Geçersiz token üzerinden gelen logout sessizce başarılı sayılır
   }
-}
-
-export async function me(userId: string): Promise<PublicUser> {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-  if (!user) throw new NotFoundError('Kullanıcı bulunamadı');
-  return toPublic(user);
 }

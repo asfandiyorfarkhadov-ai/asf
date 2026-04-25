@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { env } from './config/env.js';
 import { healthRouter } from './api/health/health.routes.js';
 import { authRouter } from './api/auth/auth.routes.js';
+import { contentRouter } from './api/content/content.routes.js';
 import { usersRouter } from './api/users/users.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
 import { generalRateLimiter } from './middleware/rateLimit.middleware.js';
@@ -25,6 +26,7 @@ export function createApp() {
   app.use('/api', generalRateLimiter);
   app.use('/api/health', healthRouter);
   app.use('/api/auth', authRouter);
+  app.use('/api/content', contentRouter);
   app.use('/api/users', usersRouter);
 
   app.use(notFoundHandler);

@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import type { AuthResponse, AuthUser } from '@/types/auth';
+import type { AuthResponse } from '@/types/auth';
 
 export async function register(input: {
   email: string;
@@ -21,9 +21,4 @@ export async function login(identifier: string, password: string): Promise<AuthR
 
 export async function logout(refreshToken: string): Promise<void> {
   await apiClient.post('/auth/logout', { refreshToken });
-}
-
-export async function me(): Promise<AuthUser> {
-  const { data } = await apiClient.get<AuthUser>('/auth/me');
-  return data;
 }

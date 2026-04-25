@@ -4,6 +4,8 @@ import { Route, Routes } from 'react-router-dom';
 import { RootLayout } from '@/components/layout/RootLayout';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 const HomePage = lazy(() => import('@/pages/Home/HomePage'));
+const DiscoverPage = lazy(() => import('@/pages/Discover/DiscoverPage'));
+const ContentDetailPage = lazy(() => import('@/pages/ContentDetail/ContentDetailPage'));
 const LoginPage = lazy(() => import('@/pages/Auth/LoginPage'));
 const RegisterPage = lazy(() => import('@/pages/Auth/RegisterPage'));
 const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'));
@@ -20,6 +22,12 @@ export function AppRouter() {
         element: _jsx(RootLayout, {}),
         children: [
           _jsx(Route, { path: '/', element: _jsx(HomePage, {}) }),
+          _jsx(Route, { path: '/discover', element: _jsx(DiscoverPage, {}) }),
+          _jsx(Route, {
+            path: '/movie/:tmdbId',
+            element: _jsx(ContentDetailPage, { type: 'movie' }),
+          }),
+          _jsx(Route, { path: '/tv/:tmdbId', element: _jsx(ContentDetailPage, { type: 'tv' }) }),
           _jsx(Route, { path: '/login', element: _jsx(LoginPage, {}) }),
           _jsx(Route, { path: '/register', element: _jsx(RegisterPage, {}) }),
           _jsx(Route, { path: '/u/:username', element: _jsx(ProfilePage, {}) }),

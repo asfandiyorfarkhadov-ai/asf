@@ -42,23 +42,60 @@
   "home": {
     "hero": {
       "eyebrow": "Bu hafta öne çıkan",
-      "tagline": "Çölün hikayesi, ses ve görsellikle yepyeni boyutlara taşınıyor.",
       "review": "İncele",
       "watchlist": "Listeye Ekle",
-      "reviews": "inceleme"
+      "reviews": "TMDB oyu"
     },
     "sections": {
       "popular": "Bu Hafta Popüler",
       "recentReviews": "Arkadaşlarından Son İncelemeler",
-      "yourWatchlist": "İzleme Listen",
-      "popularWatchlist": "Sıkça İzleme Listesine Eklenenler",
-      "seeAll": "Tümünü gör",
-      "manage": "Listeyi yönet",
-      "signInPrompt": "Giriş yap"
+      "upcoming": "Yakında Vizyonda",
+      "seeAll": "Tümünü gör"
     }
+  },
+  "discover": {
+    "title": "Keşfet",
+    "subtitle": "Yıl, tür ve puana göre süz; sırala ve incele.",
+    "searchingFor": "“{{q}}” için sonuçlar",
+    "searchPlaceholder": "Film veya dizi ara…",
+    "loadMore": "Daha fazla yükle",
+    "empty": "Bu filtreye uyan içerik bulunamadı.",
+    "error": "Sonuçlar yüklenemedi. Birazdan tekrar dene.",
+    "filters": {
+      "title": "Filtreler",
+      "subtitle": "Sonuçları daralt",
+      "type": "Tür",
+      "movies": "Film",
+      "shows": "Dizi",
+      "sortBy": "Sırala",
+      "sortPopularity": "Popülerliğe göre",
+      "sortRating": "Puana göre",
+      "sortRecent": "En yeni",
+      "year": "Yıl",
+      "genre": "Kategori",
+      "minRating": "Min. TMDB puanı",
+      "any": "Hepsi",
+      "reset": "Filtreleri sıfırla"
+    }
+  },
+  "content": {
+    "movie": "Film",
+    "tv": "Dizi",
+    "review": "İncele",
+    "addWatchlist": "Listeye Ekle",
+    "trailer": "Fragman",
+    "close": "Kapat",
+    "overview": "Özet",
+    "cast": "Oyuncular",
+    "videos": "Videolar",
+    "tmdbVotes": "TMDB oyu",
+    "communityRating": "Topluluk:",
+    "reviews": "inceleme",
+    "notFound": "İçerik bulunamadı."
   },
   "profile": {
     "follow": "Takip et",
+    "followComingSoon": "Takip özelliği Faz 5'te aktifleşecek",
     "reviews": "İnceleme",
     "followers": "Takipçi",
     "following": "Takip",
@@ -70,7 +107,9 @@
     "subtitle": "Hesap ve uygulama tercihlerini yönet.",
     "account": "Hesap",
     "language": "Dil",
-    "languageHelp": "Arayüz dili değişimi anında uygulanır."
+    "languageHelp": "Arayüz dili değişimi anında uygulanır ve hesabına kaydedilir.",
+    "saving": "kaydediliyor…",
+    "saveError": "Tercih kaydedilemedi"
   },
   "footer": {
     "tagline": "Sinemanın sosyal günlüğü"

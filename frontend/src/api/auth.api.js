@@ -13,7 +13,3 @@ export async function login(identifier, password) {
 export async function logout(refreshToken) {
   await apiClient.post('/auth/logout', { refreshToken });
 }
-export async function me() {
-  const { data } = await apiClient.get('/auth/me');
-  return data;
-}

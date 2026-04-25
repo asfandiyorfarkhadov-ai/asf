@@ -21,18 +21,13 @@ export function RootLayout() {
           children: [
             _jsxs(Link, {
               to: '/',
-              className:
-                'group flex items-center gap-2 font-display text-xl font-extrabold tracking-tight',
+              className: 'group font-display text-xl font-extrabold tracking-tight',
               children: [
+                _jsx('span', { className: 'text-ink', children: 'SINE' }),
                 _jsx('span', {
                   className:
-                    'grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-cyan font-black text-surface shadow-glow',
-                  children: 'S',
-                }),
-                _jsx('span', {
-                  className:
-                    'hidden bg-gradient-to-r from-ink to-ink-muted bg-clip-text text-transparent sm:inline',
-                  children: 'SineFiles',
+                    'bg-gradient-to-r from-accent-cyan to-accent bg-clip-text text-transparent',
+                  children: 'FILES',
                 }),
               ],
             }),

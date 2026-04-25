@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AuthResponse, AuthUser } from '@/types/auth';
 import * as authApi from '@/api/auth.api';
+import { usersApi, type UpdateMeInput } from '@/api/users.api';
 
 interface AuthState {
   user: AuthUser | null;
@@ -17,6 +18,7 @@ interface AuthState {
     displayName?: string;
   }) => Promise<void>;
   logout: () => Promise<void>;
+  updateProfile: (input: UpdateMeInput) => Promise<void>;
   setSession: (data: AuthResponse) => void;
   clear: () => void;
 }
@@ -42,7 +44,7 @@ export const useAuthStore = create<AuthState>()(
         const token = get().accessToken;
         if (!token) return;
         try {
-          const user = await authApi.me();
+          const user = await usersApi.me();
           set({ user });
         } catch {
           get().clear();
@@ -75,6 +77,11 @@ export const useAuthStore = create<AuthState>()(
           await authApi.logout(token).catch(() => undefined);
         }
         get().clear();
+      },
+
+      updateProfile: async (input) => {
+        const updated = await usersApi.updateMe(input);
+        set({ user: updated });
       },
     }),
     {

@@ -75,7 +75,9 @@ export default function ProfilePage() {
               }),
               _jsx('button', {
                 type: 'button',
-                className: 'btn-primary',
+                disabled: true,
+                title: t('profile.followComingSoon'),
+                className: 'btn-outline',
                 children: t('profile.follow'),
               }),
             ],

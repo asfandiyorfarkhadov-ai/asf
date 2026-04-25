@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import * as authApi from '@/api/auth.api';
+import { usersApi } from '@/api/users.api';
 export const useAuthStore = create()(
   persist(
     (set, get) => ({
@@ -19,7 +20,7 @@ export const useAuthStore = create()(
         const token = get().accessToken;
         if (!token) return;
         try {
-          const user = await authApi.me();
+          const user = await usersApi.me();
           set({ user });
         } catch {
           get().clear();
@@ -49,6 +50,10 @@ export const useAuthStore = create()(
           await authApi.logout(token).catch(() => undefined);
         }
         get().clear();
+      },
+      updateProfile: async (input) => {
+        const updated = await usersApi.updateMe(input);
+        set({ user: updated });
       },
     }),
     {

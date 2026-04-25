@@ -65,7 +65,12 @@ export default function ProfilePage() {
             <p className="text-sm text-ink-muted">@{data.username}</p>
             {data.bio && <p className="mt-2 max-w-prose text-sm text-ink">{data.bio}</p>}
           </div>
-          <button type="button" className="btn-primary">
+          <button
+            type="button"
+            disabled
+            title={t('profile.followComingSoon')}
+            className="btn-outline"
+          >
             {t('profile.follow')}
           </button>
         </div>

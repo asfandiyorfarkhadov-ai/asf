@@ -1,9 +1,40 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AxiosError } from 'axios';
 import { useAuthStore } from '@/features/auth/authStore';
+import type { Language } from '@/types/auth';
+
+const LANG_TO_I18N: Record<Language, 'tr' | 'en'> = { TR: 'tr', EN: 'en' };
+const I18N_TO_LANG: Record<'tr' | 'en', Language> = { tr: 'TR', en: 'EN' };
 
 export default function SettingsPage() {
   const { t, i18n } = useTranslation();
   const user = useAuthStore((s) => s.user);
+  const updateProfile = useAuthStore((s) => s.updateProfile);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const onLanguageChange = async (code: 'tr' | 'en') => {
+    setError(null);
+    setSaving(true);
+    const previous = i18n.resolvedLanguage as 'tr' | 'en' | undefined;
+    try {
+      // UI'yi anında çevir
+      await i18n.changeLanguage(code);
+      // Sunucuyla senkronize
+      await updateProfile({ language: I18N_TO_LANG[code] });
+    } catch (err) {
+      // Geri al
+      if (previous) await i18n.changeLanguage(previous);
+      const message =
+        err instanceof AxiosError
+          ? (err.response?.data as { message?: string } | undefined)?.message
+          : null;
+      setError(message ?? t('settings.saveError'));
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -34,18 +65,27 @@ export default function SettingsPage() {
         <div className="mt-3 flex gap-2">
           {(['tr', 'en'] as const).map((code) => {
             const active = i18n.resolvedLanguage === code;
+            const persisted = user && LANG_TO_I18N[user.language] === code;
             return (
               <button
                 key={code}
                 type="button"
-                onClick={() => void i18n.changeLanguage(code)}
+                onClick={() => void onLanguageChange(code)}
+                disabled={saving || active}
                 className={active ? 'btn-primary' : 'btn-outline'}
               >
                 {code.toUpperCase()}
+                {persisted && (
+                  <span className="ml-1 text-[10px] font-bold uppercase text-accent">●</span>
+                )}
               </button>
             );
           })}
+          {saving && (
+            <span className="self-center text-xs text-ink-muted">{t('settings.saving')}</span>
+          )}
         </div>
+        {error && <p className="form-error mt-2">{error}</p>}
       </section>
     </div>
   );

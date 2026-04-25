@@ -1,6 +1,5 @@
 import type { RequestHandler } from 'express';
 import * as service from './auth.service.js';
-import { UnauthorizedError } from '../../utils/errors.js';
 
 export const registerHandler: RequestHandler = async (req, res, next) => {
   try {
@@ -34,16 +33,6 @@ export const logoutHandler: RequestHandler = async (req, res, next) => {
     const token: string | undefined = req.body?.refreshToken;
     if (token) await service.logout(token);
     res.status(204).send();
-  } catch (err) {
-    next(err);
-  }
-};
-
-export const meHandler: RequestHandler = async (req, res, next) => {
-  try {
-    if (!req.auth) throw new UnauthorizedError();
-    const user = await service.me(req.auth.sub);
-    res.json(user);
   } catch (err) {
     next(err);
   }

@@ -16,15 +16,10 @@ export function RootLayout() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-white/5 bg-surface/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
-          <Link
-            to="/"
-            className="group flex items-center gap-2 font-display text-xl font-extrabold tracking-tight"
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-cyan font-black text-surface shadow-glow">
-              S
-            </span>
-            <span className="hidden bg-gradient-to-r from-ink to-ink-muted bg-clip-text text-transparent sm:inline">
-              SineFiles
+          <Link to="/" className="group font-display text-xl font-extrabold tracking-tight">
+            <span className="text-ink">SINE</span>
+            <span className="bg-gradient-to-r from-accent-cyan to-accent bg-clip-text text-transparent">
+              FILES
             </span>
           </Link>
 
