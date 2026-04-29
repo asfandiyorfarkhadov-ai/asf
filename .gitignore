@@ -7,6 +7,9 @@ dist/
 build/
 .next/
 .turbo/
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
 
 # Env files
 .env
@@ -29,10 +32,6 @@ yarn-error.log*
 *.swo
 .DS_Store
 
-# Testing
-coverage/
-.nyc_output/
-
 # Prisma
 *.db
 *.db-journal
@@ -40,7 +39,6 @@ backend/prisma/migrations/dev.db*
 
 # Cache
 .cache/
-.eslintcache
 .parcel-cache/
 .vite/
 

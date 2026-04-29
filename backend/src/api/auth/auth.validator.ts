@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+// Kullanıcı kayıt (register) işlemi için giriş verisi doğrulama şeması.
 export const registerSchema = z.object({
   email: z.string().email('Geçerli bir e-posta gerekli'),
   username: z
@@ -11,15 +12,18 @@ export const registerSchema = z.object({
   displayName: z.string().min(1).max(64).optional(),
 });
 
+// Kullanıcı giriş (login) işlemi için giriş verisi doğrulama şeması.
 export const loginSchema = z.object({
   identifier: z.string().min(1, 'E-posta veya kullanıcı adı gerekli'),
   password: z.string().min(1, 'Şifre gerekli'),
 });
 
+// Oturum yenileme (refresh) işlemi için giriş verisi doğrulama şeması.
 export const refreshSchema = z.object({
   refreshToken: z.string().min(1),
 });
 
+// Zod şemalarından TypeScript tiplerinin çıkarılması
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RefreshInput = z.infer<typeof refreshSchema>;

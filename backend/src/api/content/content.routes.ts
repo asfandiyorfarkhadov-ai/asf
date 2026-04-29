@@ -15,6 +15,7 @@ import {
 
 export const contentRouter = Router();
 
+// TMDB API üzerinden film, dizi veya çoklu arama yapar
 const searchHandler: RequestHandler = async (req, res, next) => {
   try {
     const { q, type, page, language } = req.query as unknown as {
@@ -30,6 +31,7 @@ const searchHandler: RequestHandler = async (req, res, next) => {
   }
 };
 
+// TMDB API üzerinden trend olan (gündemdeki) içerikleri getirir
 const trendingHandler: RequestHandler = async (req, res, next) => {
   try {
     const { type, window, language } = req.query as unknown as {
@@ -44,6 +46,7 @@ const trendingHandler: RequestHandler = async (req, res, next) => {
   }
 };
 
+// TMDB API üzerinden popüler içerikleri getirir
 const popularHandler: RequestHandler = async (req, res, next) => {
   try {
     const { type, page, language } = req.query as unknown as {
@@ -58,6 +61,7 @@ const popularHandler: RequestHandler = async (req, res, next) => {
   }
 };
 
+// TMDB API üzerinden yakında çıkacak filmleri getirir
 const upcomingHandler: RequestHandler = async (req, res, next) => {
   try {
     const { page, language } = req.query as unknown as { page: number; language: tmdb.Lang };
@@ -68,6 +72,7 @@ const upcomingHandler: RequestHandler = async (req, res, next) => {
   }
 };
 
+// Çeşitli filtrelere göre TMDB üzerinden içerik keşfetmeyi (discover) sağlar
 const discoverHandler: RequestHandler = async (req, res, next) => {
   try {
     const data = await tmdb.discover(req.query as unknown as tmdb.DiscoverParams);
@@ -77,6 +82,7 @@ const discoverHandler: RequestHandler = async (req, res, next) => {
   }
 };
 
+// Film veya diziler için kullanılabilir tür (genre) listesini döner
 const genresHandler: RequestHandler = async (req, res, next) => {
   try {
     const { type, language } = req.query as unknown as {
@@ -90,6 +96,7 @@ const genresHandler: RequestHandler = async (req, res, next) => {
   }
 };
 
+// Belirli bir TMDB ID'ye sahip içeriğin detaylı bilgilerini (cast, videolar vs.) getirir
 const detailHandler: RequestHandler = async (req, res, next) => {
   try {
     const { type, tmdbId } = req.params as unknown as { type: tmdb.TmdbType; tmdbId: number };

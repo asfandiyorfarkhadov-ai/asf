@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -32,13 +33,29 @@ export default function HomePage() {
     staleTime: 60 * 60 * 1000,
   });
 
-  const featured = trending.data?.results[0];
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+
+  const featuredItems = trending.data?.results.slice(0, 5) ?? [];
+  const featured = featuredItems[featuredIndex];
   const popularItems = popularMovies.data?.results.slice(0, 6) ?? [];
-  const upcomingItems = upcoming.data?.results.slice(0, 4) ?? [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upcomingItems = (upcoming.data?.results ?? [])
+    .filter((m) => m.releaseDate && new Date(m.releaseDate) > today)
+    .slice(0, 4);
 
   return (
     <div className="space-y-12">
-      {featured ? <FeaturedHero item={featured} /> : <HeroSkeleton />}
+      {featuredItems.length > 0 && featured ? (
+        <FeaturedHero
+          item={featured}
+          onNext={() => setFeaturedIndex((i) => (i + 1) % featuredItems.length)}
+          onPrev={() => setFeaturedIndex((i) => (i === 0 ? featuredItems.length - 1 : i - 1))}
+        />
+      ) : (
+        <HeroSkeleton />
+      )}
 
       <section>
         <div className="section-title">
@@ -81,7 +98,15 @@ export default function HomePage() {
   );
 }
 
-function FeaturedHero({ item }: { item: ContentItem }) {
+function FeaturedHero({
+  item,
+  onNext,
+  onPrev,
+}: {
+  item: ContentItem;
+  onNext: () => void;
+  onPrev: () => void;
+}) {
   const { t } = useTranslation();
   const backdropUrl = backdrop(item.backdropPath, 'w1280');
   const posterUrl = poster(item.posterPath, 'w500');
@@ -106,7 +131,22 @@ function FeaturedHero({ item }: { item: ContentItem }) {
       />
       <div className="absolute inset-0 backdrop-blur-2xl" aria-hidden="true" />
 
-      <div className="relative grid gap-8 p-6 sm:p-10 md:grid-cols-[220px,1fr] md:items-center">
+      <button
+        onClick={onPrev}
+        className="absolute left-2 top-1/2 z-10 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-surface/50 text-white backdrop-blur transition-colors hover:bg-surface/80 sm:left-4"
+        aria-label="Önceki"
+      >
+        ←
+      </button>
+      <button
+        onClick={onNext}
+        className="absolute right-2 top-1/2 z-10 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-surface/50 text-white backdrop-blur transition-colors hover:bg-surface/80 sm:right-4"
+        aria-label="Sonraki"
+      >
+        →
+      </button>
+
+      <div className="relative grid gap-8 px-14 py-6 sm:px-20 sm:py-10 md:grid-cols-[220px,1fr] md:items-center">
         {posterUrl ? (
           <img
             src={posterUrl}

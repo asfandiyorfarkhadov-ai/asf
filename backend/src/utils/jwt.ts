@@ -2,17 +2,20 @@ import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { UnauthorizedError } from './errors.js';
 
+// Access token içerisine gömülecek veri tipi (Payload)
 export interface AccessTokenPayload {
-  sub: string;
-  username: string;
-  role: 'USER' | 'ADMIN';
+  sub: string;      // Kullanıcı ID'si
+  username: string; // Kullanıcı adı
+  role: 'USER' | 'ADMIN'; // Kullanıcı rolü
 }
 
+// Refresh token içerisine gömülecek veri tipi (Payload)
 export interface RefreshTokenPayload {
-  sub: string;
-  jti: string;
+  sub: string; // Kullanıcı ID'si
+  jti: string; // Token için benzersiz kimlik (JWT ID)
 }
 
+// Kullanıcı bilgilerini içeren yeni bir Access Token oluşturur.
 export function signAccessToken(payload: AccessTokenPayload): string {
   return jwt.sign(payload, env.JWT_ACCESS_SECRET, {
     expiresIn: env.JWT_ACCESS_TTL,
@@ -20,6 +23,7 @@ export function signAccessToken(payload: AccessTokenPayload): string {
   } as jwt.SignOptions);
 }
 
+// Oturum yenilemek için kullanılacak yeni bir Refresh Token oluşturur.
 export function signRefreshToken(payload: RefreshTokenPayload): string {
   return jwt.sign(payload, env.JWT_REFRESH_SECRET, {
     expiresIn: env.JWT_REFRESH_TTL,
@@ -27,6 +31,7 @@ export function signRefreshToken(payload: RefreshTokenPayload): string {
   } as jwt.SignOptions);
 }
 
+// Verilen Access Token'ı doğrular ve içindeki verileri döner.
 export function verifyAccessToken(token: string): AccessTokenPayload {
   try {
     return jwt.verify(token, env.JWT_ACCESS_SECRET) as AccessTokenPayload;
@@ -35,6 +40,7 @@ export function verifyAccessToken(token: string): AccessTokenPayload {
   }
 }
 
+// Verilen Refresh Token'ı doğrular ve içindeki verileri döner
 export function verifyRefreshToken(token: string): RefreshTokenPayload {
   try {
     return jwt.verify(token, env.JWT_REFRESH_SECRET) as RefreshTokenPayload;

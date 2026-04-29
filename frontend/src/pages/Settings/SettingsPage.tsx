@@ -45,18 +45,60 @@ export default function SettingsPage() {
 
       <section className="card">
         <h2 className="text-base font-semibold text-ink">{t('settings.account')}</h2>
-        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+        <form
+          className="mt-4 space-y-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.currentTarget);
+            const data = Object.fromEntries(formData.entries());
+            const input = Object.fromEntries(
+              Object.entries(data).filter(([_, v]) => v !== '')
+            ) as any;
+
+            setSaving(true);
+            setError(null);
+            try {
+              await updateProfile(input);
+              const pwdInput = document.getElementById('password') as HTMLInputElement;
+              if (pwdInput) pwdInput.value = '';
+              alert('Profil güncellendi');
+            } catch (err) {
+              let message = t('settings.saveError');
+              if (err instanceof AxiosError && err.response?.data) {
+                const resData = err.response.data as any;
+                if (resData.code === 'VALIDATION_ERROR' && resData.details?.fieldErrors) {
+                  const fields = Object.values(resData.details.fieldErrors).flat();
+                  if (fields.length > 0) message = fields.join(', ');
+                } else if (resData.message) {
+                  message = resData.message;
+                }
+              }
+              setError(message);
+            } finally {
+              setSaving(false);
+            }
+          }}
+        >
           <div>
-            <dt className="text-xs uppercase tracking-wider text-ink-muted">{t('auth.email')}</dt>
-            <dd className="text-ink">{user?.email}</dd>
+            <label className="label" htmlFor="email">{t('auth.email')}</label>
+            <input className="input" id="email" name="email" type="email" defaultValue={user?.email} />
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-ink-muted">
-              {t('auth.username')}
-            </dt>
-            <dd className="text-ink">@{user?.username}</dd>
+            <label className="label" htmlFor="username">{t('auth.username')}</label>
+            <input className="input" id="username" name="username" defaultValue={user?.username} />
           </div>
-        </dl>
+          <div>
+            <label className="label" htmlFor="displayName">{t('auth.displayName')}</label>
+            <input className="input" id="displayName" name="displayName" defaultValue={user?.displayName || ''} />
+          </div>
+          <div>
+            <label className="label" htmlFor="password">{t('auth.password')}</label>
+            <input className="input" id="password" name="password" type="password" placeholder="Yeni şifre (opsiyonel)" />
+          </div>
+          <button className="btn-primary" type="submit" disabled={saving}>
+            Bilgileri Güncelle
+          </button>
+        </form>
       </section>
 
       <section className="card">

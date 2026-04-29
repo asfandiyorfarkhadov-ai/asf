@@ -7,6 +7,7 @@ import { ProfileMenu } from './ProfileMenu';
 const navItems = [
   { to: '/', key: 'nav.home' },
   { to: '/discover', key: 'nav.discover' },
+  { to: '/lists', key: 'nav.lists' },
   { to: '/feed', key: 'nav.feed' },
 ] as const;
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +24,16 @@ export default function ContentDetailPage({ type }: ContentDetailPageProps) {
   });
 
   const [trailerOpen, setTrailerOpen] = useState(false);
+  const castScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCast = (direction: 'left' | 'right') => {
+    if (!castScrollRef.current) return;
+    const scrollAmount = castScrollRef.current.clientWidth * 0.75;
+    castScrollRef.current.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth',
+    });
+  };
 
   if (isLoading) return <DetailSkeleton />;
 
@@ -34,6 +44,21 @@ export default function ContentDetailPage({ type }: ContentDetailPageProps) {
   const backdropUrl = backdrop(data.backdropPath, 'w1280');
   const posterUrl = poster(data.posterPath, 'w500');
   const year = data.releaseDate ? new Date(data.releaseDate).getFullYear() : null;
+  const lastYear = data.lastAirDate ? new Date(data.lastAirDate).getFullYear() : null;
+  
+  let dateDisplay = '';
+  if (data.type === 'movie') {
+    dateDisplay = year ? ` · ${year}` : '';
+  } else if (year) {
+    if (data.inProduction || data.status === 'Returning Series') {
+      dateDisplay = ` · ${year} - ${t('content.ongoing', 'Devam Ediyor')}`;
+    } else if (lastYear && lastYear !== year) {
+      dateDisplay = ` · ${year} - ${lastYear}`;
+    } else {
+      dateDisplay = ` · ${year}`;
+    }
+  }
+
   const fiveStar = data.voteAverage ? +(data.voteAverage / 2).toFixed(1) : 0;
   const trailer = data.videos[0];
 
@@ -69,7 +94,7 @@ export default function ContentDetailPage({ type }: ContentDetailPageProps) {
           <div className="text-balance">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
               {data.type === 'movie' ? t('content.movie') : t('content.tv')}
-              {year && ` · ${year}`}
+              {dateDisplay}
             </p>
             <h1 className="font-display text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
               {data.title}
@@ -105,10 +130,16 @@ export default function ContentDetailPage({ type }: ContentDetailPageProps) {
               ))}
             </div>
 
+            {data.overview && (
+              <div className="mt-6">
+                <h2 className="font-display text-lg font-bold text-ink">{t('content.overview')}</h2>
+                <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink/90">
+                  {data.overview}
+                </p>
+              </div>
+            )}
+
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" className="btn-primary">
-                {t('content.review')}
-              </button>
               <button type="button" className="btn-outline">
                 {t('content.addWatchlist')}
               </button>
@@ -122,21 +153,37 @@ export default function ContentDetailPage({ type }: ContentDetailPageProps) {
         </div>
       </section>
 
-      {data.overview && (
-        <section className="card">
-          <h2 className="font-display text-xl font-bold text-ink">{t('content.overview')}</h2>
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-ink/90">{data.overview}</p>
-        </section>
-      )}
-
       {data.cast.length > 0 && (
         <section>
-          <div className="section-title">
-            <h2>{t('content.cast')}</h2>
+          <div className="mb-4 flex items-center justify-between">
+            <div className="section-title !mb-0">
+              <h2>{t('content.cast')}</h2>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => scrollCast('left')}
+                className="grid h-8 w-8 place-items-center rounded-full bg-surface-raised text-ink transition-colors hover:bg-surface-muted ring-1 ring-white/5"
+                aria-label="Sola kaydır"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCast('right')}
+                className="grid h-8 w-8 place-items-center rounded-full bg-surface-raised text-ink transition-colors hover:bg-surface-muted ring-1 ring-white/5"
+                aria-label="Sağa kaydır"
+              >
+                →
+              </button>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div 
+            ref={castScrollRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scrollbar-none [&::-webkit-scrollbar]:hidden"
+          >
             {data.cast.map((member) => (
-              <article key={member.id} className="card-hover overflow-hidden p-0 ring-white/5">
+              <article key={member.id} className="card-hover w-36 shrink-0 snap-start overflow-hidden p-0 ring-white/5 sm:w-40">
                 {member.profilePath ? (
                   <img
                     src={profile(member.profilePath, 'w185')!}
@@ -158,6 +205,16 @@ export default function ContentDetailPage({ type }: ContentDetailPageProps) {
           </div>
         </section>
       )}
+
+      {/* İncelemeler Placeholder */}
+      <section>
+        <div className="section-title">
+          <h2>İncelemeler</h2>
+        </div>
+        <div className="card text-center text-sm text-ink-muted">
+          Bu alan daha sonra tamamlanacaktır.
+        </div>
+      </section>
 
       {trailer && trailerOpen && (
         <div

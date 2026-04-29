@@ -39,7 +39,6 @@ export default function LoginPage() {
   return (
     <AuthShell
       title={t('auth.loginTitle')}
-      subtitle={t('auth.loginSubtitle')}
       footer={
         <>
           {t('auth.noAccount')}{' '}
@@ -58,7 +57,7 @@ export default function LoginPage() {
             id="identifier"
             autoComplete="username"
             className="input"
-            placeholder="alice / alice@test.dev"
+            placeholder="mehmet / mehmet@test.dev"
             {...register('identifier')}
           />
           {errors.identifier && <p className="form-error">{t(errors.identifier.message!)}</p>}

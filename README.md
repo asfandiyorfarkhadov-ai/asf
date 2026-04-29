@@ -13,10 +13,7 @@
 SineFiles/
 ├── backend/         # Express API + Prisma
 ├── frontend/        # Vite + React SPA
-├── docs/            # SRS, mimari, API dokümanları
 ├── docker-compose.yml
-├── progress.md      # Sprint bazlı görev listesi
-├── agents.md        # AI ajan rol tanımları
 └── README.md
 ```
 
@@ -24,7 +21,7 @@ SineFiles/
 
 ### 1. Ön gereksinimler
 - Node.js 20+
-- pnpm 9+ (önerilir) veya npm 10+
+- pnpm 9+
 - Docker & Docker Compose
 
 ### 2. Veritabanı ve Redis'i ayağa kaldır
@@ -61,8 +58,6 @@ Web: <http://localhost:5173>
 | `pnpm dev` | Geliştirme sunucusu (tsx watch) |
 | `pnpm build` | TypeScript derleme |
 | `pnpm start` | Üretim çalıştırma |
-| `pnpm lint` | ESLint |
-| `pnpm test` | Jest |
 | `pnpm prisma:studio` | Prisma Studio |
 
 ### Frontend
@@ -71,5 +66,3 @@ Web: <http://localhost:5173>
 | `pnpm dev` | Vite dev server |
 | `pnpm build` | Üretim build |
 | `pnpm preview` | Build önizleme |
-| `pnpm lint` | ESLint |
-| `pnpm test` | Vitest |

@@ -42,7 +42,6 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title={t('auth.registerTitle')}
-      subtitle={t('auth.registerSubtitle')}
       footer={
         <>
           {t('auth.hasAccount')}{' '}
@@ -62,7 +61,7 @@ export default function RegisterPage() {
             type="email"
             autoComplete="email"
             className="input"
-            placeholder="you@cinema.com"
+            placeholder="mehmet@test.dev"
             {...rhfRegister('email')}
           />
           {errors.email && <p className="form-error">{t(errors.email.message!)}</p>}
@@ -76,7 +75,7 @@ export default function RegisterPage() {
             id="username"
             autoComplete="username"
             className="input"
-            placeholder="alice"
+            placeholder="mehmet"
             {...rhfRegister('username')}
           />
           {errors.username && <p className="form-error">{t(errors.username.message!)}</p>}
@@ -89,7 +88,7 @@ export default function RegisterPage() {
           <input
             id="displayName"
             className="input"
-            placeholder="Alice K."
+            placeholder="Mehmet K."
             {...rhfRegister('displayName')}
           />
         </div>

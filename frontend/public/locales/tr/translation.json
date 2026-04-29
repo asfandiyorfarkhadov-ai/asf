@@ -2,6 +2,7 @@
   "nav": {
     "home": "Ana Sayfa",
     "discover": "Keşfet",
+    "lists": "Listeler",
     "feed": "Akış",
     "searchPlaceholder": "Film, dizi veya kullanıcı ara…",
     "profileMenu": "Profil menüsü",
@@ -41,7 +42,7 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Bu hafta öne çıkan",
+      "eyebrow": "Bu hafta öne çıkanlar",
       "review": "İncele",
       "watchlist": "Listeye Ekle",
       "reviews": "TMDB oyu"
@@ -85,7 +86,7 @@
     "addWatchlist": "Listeye Ekle",
     "trailer": "Fragman",
     "close": "Kapat",
-    "overview": "Özet",
+    "overview": "Konu",
     "cast": "Oyuncular",
     "videos": "Videolar",
     "tmdbVotes": "TMDB oyu",

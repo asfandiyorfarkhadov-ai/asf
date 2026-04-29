@@ -9,6 +9,7 @@ import type { LoginInput, RegisterInput } from './auth.validator.js';
 
 const REFRESH_TTL_MS = parseDurationMs(env.JWT_REFRESH_TTL);
 
+// Süreleri (örn: '15m', '7d') milisaniye cinsinden sayıya çevirir.
 function parseDurationMs(s: string): number {
   const match = /^(\d+)([smhdw])$/.exec(s);
   if (!match) return 7 * 24 * 60 * 60 * 1000;
@@ -42,6 +43,7 @@ export interface PublicUser {
   createdAt: Date;
 }
 
+// Veritabanı User modelini güvenli PublicUser modeline dönüştürür.
 function toPublic(user: User): PublicUser {
   return {
     id: user.id,
@@ -56,6 +58,7 @@ function toPublic(user: User): PublicUser {
   };
 }
 
+// Kullanıcı için yeni Access ve Refresh token'ları oluşturur, veritabanına kaydeder.
 async function issueTokens(user: User): Promise<AuthResult> {
   const jti = randomUUID();
   const accessToken = signAccessToken({
@@ -77,6 +80,7 @@ async function issueTokens(user: User): Promise<AuthResult> {
   return { user: toPublic(user), accessToken, refreshToken };
 }
 
+// Yeni bir kullanıcı kaydı oluşturur, şifreyi hashler ve varsayılan listeleri ekler
 export async function register(input: RegisterInput): Promise<AuthResult> {
   const passwordHash = await hashPassword(input.password);
   try {
@@ -124,6 +128,7 @@ export async function register(input: RegisterInput): Promise<AuthResult> {
   }
 }
 
+// Kullanıcı girişi yapar ve yeni token'ları döner.
 export async function login(input: LoginInput): Promise<AuthResult> {
   const identifier = input.identifier.toLowerCase();
   const user = await prisma.user.findFirst({
@@ -138,6 +143,7 @@ export async function login(input: LoginInput): Promise<AuthResult> {
   return issueTokens(user);
 }
 
+// Mevcut bir Refresh token'ı kullanarak yeni token seti üretir (Token Rotation).
 export async function refresh(token: string): Promise<AuthResult> {
   const payload = verifyRefreshToken(token);
   const stored = await prisma.refreshToken.findUnique({ where: { id: payload.jti } });
@@ -157,6 +163,7 @@ export async function refresh(token: string): Promise<AuthResult> {
   return issueTokens(user);
 }
 
+// Kullanıcı çıkışı yapar, verilen Refresh token'ı veritabanında geçersiz (revoked) işaretler.
 export async function logout(token: string): Promise<void> {
   try {
     const payload = verifyRefreshToken(token);

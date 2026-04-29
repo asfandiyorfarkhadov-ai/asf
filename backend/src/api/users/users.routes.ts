@@ -1,12 +1,14 @@
 import { Router, type RequestHandler } from 'express';
+import bcrypt from 'bcrypt';
 import { prisma } from '../../config/db.js';
 import { requireAuth } from '../../middleware/auth.middleware.js';
 import { validate } from '../../middleware/validate.middleware.js';
-import { NotFoundError, UnauthorizedError } from '../../utils/errors.js';
+import { NotFoundError, UnauthorizedError, ConflictError } from '../../utils/errors.js';
 import { updateMeSchema } from './users.validator.js';
 
 export const usersRouter = Router();
 
+// Oturum açmış kullanıcının kendi profil bilgilerini getirir
 const getMe: RequestHandler = async (req, res, next) => {
   try {
     if (!req.auth) throw new UnauthorizedError();
@@ -31,12 +33,18 @@ const getMe: RequestHandler = async (req, res, next) => {
   }
 };
 
+// Oturum açmış kullanıcının kendi profil bilgilerini günceller
 const updateMe: RequestHandler = async (req, res, next) => {
   try {
     if (!req.auth) throw new UnauthorizedError();
+    const data = { ...req.body };
+    if (data.password) {
+      data.passwordHash = await bcrypt.hash(data.password, 12);
+      delete data.password;
+    }
     const updated = await prisma.user.update({
       where: { id: req.auth.sub },
-      data: req.body,
+      data,
       select: {
         id: true,
         email: true,
@@ -50,11 +58,16 @@ const updateMe: RequestHandler = async (req, res, next) => {
       },
     });
     res.json(updated);
-  } catch (err) {
+  } catch (err: any) {
+    if (err.code === 'P2002') {
+      next(new ConflictError('Bu e-posta veya kullanıcı adı zaten kullanımda.'));
+      return;
+    }
     next(err);
   }
 };
 
+// Kullanıcı adına göre belirli bir kullanıcının herkese açık profilini ve istatistiklerini getirir
 const getByUsername: RequestHandler = async (req, res, next) => {
   try {
     const username = (req.params.username ?? '').toLowerCase();

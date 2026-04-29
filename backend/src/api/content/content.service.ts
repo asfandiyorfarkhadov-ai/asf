@@ -2,8 +2,12 @@ import type { ContentType } from '@prisma/client';
 import { prisma } from '../../config/db.js';
 import * as tmdb from '../../services/tmdb.service.js';
 
+// TMDB türünü (movie/tv) veritabanındaki ContentType enum'una dönüştürür
 const tmdbToPrisma = (t: tmdb.TmdbType): ContentType => (t === 'movie' ? 'MOVIE' : 'TV');
 
+// Belirli bir TMDB ID için içerik detayını getirir.
+// İçeriğin minimal bir kopyasını kendi veritabanımızda (Content tablosu) günceller veya oluşturur.
+// Kendi topluluğumuzun (platformdaki kullanıcıların) ortalama puanını (communityRating) sonuca ekler.
 export async function getDetail(type: tmdb.TmdbType, tmdbId: number, language: tmdb.Lang) {
   const detail = await tmdb.detail(type, tmdbId, language);
 

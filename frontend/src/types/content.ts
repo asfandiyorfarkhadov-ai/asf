@@ -52,4 +52,7 @@ export interface ContentDetail extends ContentItem {
   contentId: string;
   communityRating: number | null;
   communityReviewCount: number;
+  lastAirDate?: string | null;
+  status?: string;
+  inProduction?: boolean;
 }

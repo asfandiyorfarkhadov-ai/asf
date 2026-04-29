@@ -34,6 +34,9 @@ export interface TmdbDetail extends TmdbItem {
   genres: { id: number; name: string }[];
   cast: { id: number; name: string; character: string; profilePath: string | null }[];
   videos: { key: string; site: string; type: string; name: string }[];
+  lastAirDate?: string | null;
+  status?: string;
+  inProduction?: boolean;
 }
 
 interface RawListResponse {
@@ -72,12 +75,17 @@ interface RawDetailResponse extends RawItem {
   videos?: {
     results?: { key: string; site: string; type: string; name: string }[];
   };
+  last_air_date?: string | null;
+  status?: string;
+  in_production?: boolean;
 }
 
 const BASE = env.TMDB_BASE_URL;
 const KEY = env.TMDB_API_KEY;
 const TTL = env.TMDB_CACHE_TTL_SECONDS;
 
+// TMDB API'sine genel bir fetch isteği atar
+// Hataları yakalar, 401/404 gibi durumları işler ve belli durumlarda yeniden dener (retry logic)
 async function tmdbFetch<T>(
   path: string,
   params: Record<string, string | number | undefined>,
@@ -121,6 +129,8 @@ async function tmdbFetch<T>(
   throw new AppError('TMDB isteği başarısız', 502, 'TMDB_UPSTREAM');
 }
 
+// TMDB'den dönen karmaşık (raw) yanıtları, kendi uygulamamızın kullanacağı daha sade
+// TmdbItem arayüzüne dönüştürür (normalize eder)
 function normalize(raw: RawItem, fallbackType?: TmdbType): TmdbItem {
   const type: TmdbType =
     raw.media_type === 'movie' || raw.media_type === 'tv'
@@ -159,6 +169,7 @@ function normalizePage<T extends RawItem>(
   };
 }
 
+// TMDB'den dönen liste sayfalarını (search, discover vb.) normalize eder
 export async function search(
   query: string,
   type: TmdbType | 'multi',
@@ -177,6 +188,7 @@ export async function search(
   });
 }
 
+// Trend içerikleri (günlük veya haftalık) getirir
 export async function trending(type: TmdbType | 'all', window: 'day' | 'week', language: Lang) {
   return cached(`tmdb:trending:${type}:${window}:${language}`, TTL, async () => {
     const raw = await tmdbFetch<RawListResponse>(`/trending/${type}/${window}`, { language });
@@ -184,6 +196,7 @@ export async function trending(type: TmdbType | 'all', window: 'day' | 'week', l
   });
 }
 
+// Popüler içerikleri getirir
 export async function popular(type: TmdbType, page: number, language: Lang) {
   return cached(`tmdb:popular:${type}:${language}:${page}`, TTL, async () => {
     const raw = await tmdbFetch<RawListResponse>(`/${type}/popular`, { page, language });
@@ -191,6 +204,7 @@ export async function popular(type: TmdbType, page: number, language: Lang) {
   });
 }
 
+// Yakında çıkacak (upcoming) filmleri getirir
 export async function upcoming(page: number, language: Lang) {
   return cached(`tmdb:upcoming:movie:${language}:${page}`, TTL, async () => {
     const raw = await tmdbFetch<RawListResponse>('/movie/upcoming', { page, language });
@@ -206,12 +220,13 @@ export interface DiscoverParams {
   genre?: number;
   minRating?: number;
   sortBy?:
-    | 'popularity.desc'
-    | 'vote_average.desc'
-    | 'release_date.desc'
-    | 'primary_release_date.desc';
+  | 'popularity.desc'
+  | 'vote_average.desc'
+  | 'release_date.desc'
+  | 'primary_release_date.desc';
 }
 
+// Çeşitli filtrelere göre (yıl, tür, puan vs.) içerik keşfetme (discover) araması yapar
 export async function discover(p: DiscoverParams) {
   const yearKey = p.type === 'movie' ? 'primary_release_year' : 'first_air_date_year';
   const sort = p.sortBy ?? 'popularity.desc';
@@ -231,6 +246,7 @@ export async function discover(p: DiscoverParams) {
   });
 }
 
+// Belirli bir içeriğin detaylı bilgilerini, fragmanlarını ve oyuncu kadrosunu getirir
 export async function detail(type: TmdbType, id: number, language: Lang): Promise<TmdbDetail> {
   return cached(`tmdb:detail:${type}:${id}:${language}`, TTL, async () => {
     const raw = await tmdbFetch<RawDetailResponse>(`/${type}/${id}`, {
@@ -244,6 +260,9 @@ export async function detail(type: TmdbType, id: number, language: Lang): Promis
       runtime,
       tagline: raw.tagline ?? null,
       genres: raw.genres ?? [],
+      lastAirDate: raw.last_air_date ?? null,
+      status: raw.status,
+      inProduction: raw.in_production,
       cast: (raw.credits?.cast ?? []).slice(0, 12).map((c) => ({
         id: c.id,
         name: c.name,
@@ -258,6 +277,7 @@ export async function detail(type: TmdbType, id: number, language: Lang): Promis
   });
 }
 
+// Film veya diziler için TMDB üzerindeki kategori (tür) listesini getirir
 export async function genres(type: TmdbType, language: Lang) {
   return cached(`tmdb:genres:${type}:${language}`, TTL, async () => {
     const raw = await tmdbFetch<{ genres: { id: number; name: string }[] }>(`/genre/${type}/list`, {
